@@ -74,6 +74,16 @@ const CASI = {
   '- 1001 2° piano': 'voce|1001|2° piano',
   '- 1001 stanza 214': 'voce|1001|stanza 214',
   '- +390000001001 esterno': 'voce|+390000001001|esterno',
+  // più numeri, nessun numero
+  '- 1001/1002/1003: giallo': 'voce|1001/1002/1003|giallo',
+  '- 1001/02 giallo': 'voce|1001/02|giallo',
+  '- 1001 e 1002 giallo': 'voce|1001 e 1002|giallo',
+  '1001/1002 - giallo': 'voce|1001/1002|giallo',
+  '- giallo 3-16': 'voce||giallo 3-16',
+  '- 2° piano': 'voce||2° piano',
+  '- 1001 1002': 'dubbia',
+  '- 1001 1002giallo': 'dubbia',
+  '- 1001 10 02 giallo': 'dubbia',
   // reparti
   'Sala gessi:': 'reparto|Sala gessi',
   '  Unità   azzurra ': 'reparto|Unità azzurra',
@@ -86,18 +96,18 @@ const CASI = {
   '1004 rosso': 'dubbia',
   'giallo 1001': 'dubbia',
   '- giallo 1001': 'dubbia',
-  '- verde': 'dubbia',
+  '- verde': 'voce||verde',
   '- 1003': 'dubbia',
   '1003': 'dubbia',
   '- 10 11 giallo': 'dubbia',
-  '- 1001 1002 giallo': 'dubbia',
-  '- 1001/1002 giallo': 'dubbia',
-  '- 1001 / 1002 giallo': 'dubbia',
-  '- 1001-1002 giallo': 'dubbia',
-  '- 1001 - 1002 giallo': 'dubbia',
-  '- 1001, 1002 giallo': 'dubbia',
-  '- 1001 giallo / 1002 verde': 'dubbia',
-  '- 1001 giallo - 1002 verde': 'dubbia',
+  '- 1001 1002 giallo': 'voce|1001 1002|giallo',
+  '- 1001/1002 giallo': 'voce|1001/1002|giallo',
+  '- 1001 / 1002 giallo': 'voce|1001 / 1002|giallo',
+  '- 1001-1002 giallo': 'voce|1001-1002|giallo',
+  '- 1001 - 1002 giallo': 'voce|1001 - 1002|giallo',
+  '- 1001, 1002 giallo': 'voce|1001, 1002|giallo',
+  '- 1001 giallo / 1002 verde': 'voce|1001|giallo / 1002 verde',
+  '- 1001 giallo - 1002 verde': 'voce|1001|giallo - 1002 verde',
   '- 1001 3-16': 'dubbia',
   '- 10.01 giallo': 'dubbia',
   '- 1O01 giallo': 'dubbia',
@@ -106,7 +116,7 @@ const CASI = {
   '- ?1001 giallo': 'dubbia',
   '*1001 giallo': 'dubbia',
   '1. 1001 giallo': 'dubbia',
-  'Sala gessi - piano nuovo': 'dubbia',
+  'Sala gessi - piano nuovo': 'reparto|Sala gessi - piano nuovo',
   '-': 'dubbia',
   '-----': 'dubbia',
   '***': 'dubbia',
@@ -127,7 +137,7 @@ test('80+ voci mescolate a tutte le righe irregolari: nessuna riga persa', () =>
   for (const acapo of ['\n', '\r\n', '\r']) {
     const r = nullaPerso([...miste, ...strane].join(acapo));
     assert.ok(r.conteggi.voci >= 96);
-    assert.ok(r.conteggi.dubbie >= 25);
+    assert.ok(r.conteggi.dubbie >= 15);
   }
 });
 
@@ -146,7 +156,7 @@ test('righe casuali: ogni riga non vuota viene classificata', () => {
 });
 
 test('dopo un possibile reparto le voci non finiscono sotto quello di prima', () => {
-  const r = nullaPerso('Reparto\n- 1001 giallo\nSala gessi - piano nuovo\n- 1011 ambu 1\nCucina\n- 1021 cuoco');
+  const r = nullaPerso('Reparto\n- 1001 giallo\nSala gessi 1999\n- 1011 ambu 1\nCucina\n- 1021 cuoco');
   assert.deepEqual(r.gruppi.map((g) => [g.id, g.elementi.length]), [['reparto', 1], [null, 2], ['cucina', 1]]);
   assert.deepEqual(numeri(cerca(r.gruppi, 'gessi ambu')), ['1011']);
 });
@@ -169,6 +179,9 @@ test('ricerca', () => {
   assert.equal(c('unita').length, 6);
   assert.deepEqual(c('1999'), ['1999 senza trattino']);
   assert.deepEqual(c('zzz'), []);
+  const multipla = leggi('Cucina\n- 1001/1002 cuoco\n- dispensa').gruppi;
+  assert.deepEqual(numeri(cerca(multipla, '1002')), ['1001/1002']);
+  assert.deepEqual(numeri(cerca(multipla, 'dispensa')), ['']);
   assert.equal(c('  ').length, 97);
   assert.equal(c('3–16').length, 16);
 });

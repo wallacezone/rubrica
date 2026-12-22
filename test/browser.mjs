@@ -275,11 +275,18 @@ const prove = {
     const p = await apri();
     await p.setViewportSize({ width: 320, height: 600 });
     await p.goto(sito.url);
-    await salva(p, 'Reparto con un nome lunghissimo per prova\n- 1001 descrizione lunga che va a capo senza essere tagliata\n- +39000000100123 esterno finto\n123456789012345678901234567890');
+    await salva(p, 'Reparto con un nome lunghissimo per prova\n- 1001 descrizione lunga che va a capo senza essere tagliata\n- +39000000100123 esterno finto\n- 1001/1002/1003/1004/1005/1006 giallo\n- senza numero\n123456789012345678901234567890');
     const fuori = await p.locator('#elenco h2, #elenco span').evaluateAll((n) => n
       .filter((x) => { const a = document.createRange(); a.selectNodeContents(x); return a.getBoundingClientRect().right > innerWidth; })
       .map((x) => x.textContent));
     assert.deepEqual(fuori, []);
+    const spezzati = await p.locator('#elenco .numero').evaluateAll((n) => n.flatMap((x) => [...x.childNodes])
+      .filter((x) => { const a = document.createRange(); a.selectNodeContents(x); return a.getClientRects().length > 1; })
+      .map((x) => x.textContent));
+    assert.deepEqual(spezzati, []);
+    assert.equal(await p.locator('.dubbia').count(), 1);
+    await p.click('#esito .chiudi');
+    await foto(p, '8-stretto');
   },
 
   'modifica: riga segnalata, tasto Indietro, casella vuota': async ({ apri, sito }) => {

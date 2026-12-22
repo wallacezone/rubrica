@@ -7,8 +7,14 @@ const TRATTINI = /[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g;
 // seguiti da uno spazio, perché "*1001" o "+39..." possono far parte del numero.
 const SEGNO = /^(?:[-•◦▪▫●○■□∙·‣⁃–☐☑☒✓✔]\s*|[*+>]\s+|\[[ xX]?\]\s*)/;
 
-// Numero, eventuale separatore, descrizione.
-const VOCE = /^(\+?\d{3,15})(?:\s*[:;,.]\s+|\s+-\s+|\s+)(\S.*)$/;
+// Uno o più numeri, riportati come sono scritti: "1001", "1001/1002", "1001 - 1002",
+// "1001 e 1002", "1001/02".
+const NUMERI = String.raw`\+?\d{3,15}(?:(?:\s*[/,;+-]\s*|\s+(?:(?:e|o|oppure)\s+)?)\+?\d{3,15}(?!\d)|[/-]\d{1,2}(?!\d))*`;
+
+// Numeri, eventuale separatore, descrizione.
+const VOCE = new RegExp(String.raw`^(${NUMERI})(?:\s*[:;,.]\s+|\s+-\s+|\s+)(\S.*)$`, 'i');
+const SOLO_NUMERI = new RegExp(`^${NUMERI}$`, 'i');
+const NUMERI_E_TRATTINO = new RegExp(`^${NUMERI} - `, 'i');
 
 // Una descrizione certa comincia con una lettera, una parentesi seguita da lettera
 // o un ordinale ("2° piano"). Se comincia con altre cifre, potrebbero essere numero.
@@ -35,21 +41,20 @@ export function semplifica(testo) {
 
 function leggiVoce(testo) {
   const trovata = VOCE.exec(testo);
-  if (!trovata) {
-    if (/^\+?\d+$/.test(testo)) return { motivo: 'manca la descrizione' };
-    if (!/\d/.test(testo)) return { motivo: 'manca il numero' };
-    return { motivo: 'il numero non è chiaro' };
+  if (trovata) {
+    const [, numero, descrizione] = trovata;
+    return DESCRIZIONE.test(descrizione)
+      ? { numero, descrizione }
+      : { motivo: 'non è chiaro dove finisce il numero' };
   }
-  const [, numero, descrizione] = trovata;
-  if (!DESCRIZIONE.test(descrizione)) {
-    return { motivo: 'non è chiaro dove finisce il numero' };
+  if (SOLO_NUMERI.test(testo)) return { motivo: 'manca la descrizione' };
+  if (DESCRIZIONE.test(testo)) {
+    // Una voce può non avere il numero; se però c'è, deve essere all'inizio.
+    return /\d{3,}/.test(testo)
+      ? { motivo: 'il numero non è all’inizio' }
+      : { numero: '', descrizione: testo };
   }
-  const cifre = numero.replace('+', '').length;
-  const altri = descrizione.match(/\d{3,}/g) ?? [];
-  if (altri.some((n) => n.length >= cifre)) {
-    return { motivo: 'potrebbe contenere più di un numero' };
-  }
-  return { numero, descrizione };
+  return { motivo: 'il numero non è chiaro' };
 }
 
 function interpreta(originale) {
@@ -70,7 +75,7 @@ function interpreta(originale) {
   }
 
   // "1001 - giallo": manca il segno iniziale, ma il trattino separa numero e descrizione.
-  if (/^\+?\d{3,15} - /.test(pulita)) {
+  if (NUMERI_E_TRATTINO.test(pulita)) {
     const voce = leggiVoce(pulita);
     if (!voce.motivo) return { tipo: 'voce', ...voce };
     return { tipo: 'dubbia', ...voce };
@@ -91,9 +96,6 @@ function interpreta(originale) {
   }
   if (!LETTERA.test(pulita)) {
     return { tipo: 'dubbia', motivo: 'non è un reparto né un numero' };
-  }
-  if (/\s-|-\s|^-|-$/.test(pulita)) {
-    return { tipo: 'dubbia', motivo: 'c’è un trattino ma non un numero', forseReparto: true };
   }
   return { tipo: 'reparto', nome: pulita };
 }

@@ -27,4 +27,4 @@ Reparto
 - 1002 verde 17-26
 ```
 
-Un reparto il cui nome contiene un numero lungo si scrive con i due punti finali: `Ambulatorio 1950:`.
+Una voce può avere più numeri (`- 1001/1002 giallo`) o nessuno (`- verde`). Un reparto il cui nome contiene un numero lungo si scrive con i due punti finali: `Ambulatorio 1950:`.

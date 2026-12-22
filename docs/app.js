@@ -61,9 +61,11 @@ function disegnaReparti() {
 
 function disegnaElemento(e) {
   if (e.tipo === 'voce') {
-    return crea('li', {},
-      crea('span', { className: 'numero', textContent: e.numero }),
-      crea('span', { className: 'descrizione', textContent: e.descrizione }));
+    const descrizione = crea('span', { className: 'descrizione', textContent: e.descrizione });
+    if (e.numero === '') return crea('li', {}, descrizione);
+    // Più numeri vanno a capo dopo il separatore, mai in mezzo a un numero.
+    const pezzi = e.numero.split(/(?<=[/,;-])/).flatMap((n) => [n, crea('wbr')]);
+    return crea('li', {}, crea('span', { className: 'numero' }, ...pezzi), descrizione);
   }
   const bottone = crea('button', { type: 'button' },
     crea('span', { className: 'riga', textContent: e.testo }),
