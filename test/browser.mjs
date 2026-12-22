@@ -115,6 +115,7 @@ const prove = {
     assert.match(copia.suggestedFilename(), /^rubrica-\d{4}-\d\d-\d\d-\d{4}\.txt$/);
     assert.match(await p.locator('#esito').textContent(), /98 voci in 17 reparti.*2 righe da controllare/);
     await foto(p, '2-dopo-salvataggio');
+    const stileRiquadro = await p.locator('#esito li strong').first().evaluate((x) => `${getComputedStyle(x).fontSize} ${getComputedStyle(x).fontWeight}`);
     await p.click('#esito .chiudi');
     assert.equal((await numeri(p)).length, 98);
     assert.deepEqual(await p.locator('.dubbia .riga').allTextContents(), ['1902 senza trattino', '- 1904']);
@@ -127,7 +128,7 @@ const prove = {
       const { fontSize, fontWeight } = getComputedStyle(document.querySelector(s));
       return `${fontSize} ${fontWeight}`;
     }));
-    assert.deepEqual(stili, ['28px 700', '28px 700', '28px 700']);
+    assert.deepEqual(new Set([...stili, stileRiquadro]).size, 1, `${stili} / ${stileRiquadro}`);
 
     const tagliati = await p.locator('#reparti button').evaluateAll((b) => b.filter((x) => x.scrollWidth > x.clientWidth).map((x) => x.textContent));
     assert.deepEqual(tagliati, []);

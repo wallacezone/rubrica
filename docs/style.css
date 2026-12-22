@@ -101,8 +101,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 6px 12px;
   border-bottom: 1px solid var(--linea);
 }
-/* Numero, descrizione e righe da controllare hanno lo stesso carattere. */
-.numero, .descrizione, .dubbia .riga { font-size: 28px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+/* Stesso carattere delle righe nel riquadro "da controllare" dopo il salvataggio. */
+.numero, .descrizione, .dubbia .riga { font-size: 18px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
 .numero { min-width: 0; font-variant-numeric: tabular-nums; }
 .descrizione { flex: 1 1 7ch; }
 

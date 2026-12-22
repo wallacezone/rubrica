@@ -1,7 +1,7 @@
 // Tiene sul telefono i file dell'app. Non legge e non tocca i numeri, che stanno in IndexedDB.
 // L'elenco qui sotto è scritto da strumenti/prepara.mjs: non modificarlo a mano.
 // <file>
-const VERSIONE = 'a3b848ba5a6e';
+const VERSIONE = 'e9954fd0950d';
 const FILE = {
   "app.js": "sha256-Xa5d760Oe1OK60mDiUhqieaUN74HCKHshM7s2KCBmUU=",
   "icone/icona-192.png": "sha256-mUmgwb3ClQ5Usp/+dZRHEjHbsHfCFgX9purjpmGgfeg=",
@@ -11,7 +11,7 @@ const FILE = {
   "manifest.webmanifest": "sha256-z5XwOixHMYETDw6UVB1Kw4jJDqNHZDgfhGXr+XkUL6A=",
   "memoria.js": "sha256-iMM/WnUFhYnHHyRHBXE5ZXq02Q5ZOohKdxMm7c0xt4A=",
   "rubrica.js": "sha256-XaTd+o3Za/5HIDseQsN/e07ZaRjSnZFDqbpd6dgBT84=",
-  "style.css": "sha256-+pdins2eHdT452j4loJ5guFTo4Kq1/LGbxxiicydEXQ="
+  "style.css": "sha256-jN8M0F3N77ucTKslfF+ojQW3CK9/MSvcYe3csntlSgE="
 };
 // </file>
 
