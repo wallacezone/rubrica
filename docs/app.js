@@ -61,7 +61,10 @@ function disegnaReparti() {
 
 function disegnaElemento(e) {
   if (e.tipo === 'voce') {
-    const descrizione = crea('span', { className: 'descrizione', textContent: e.descrizione });
+    // In "1001 giallo / 1002 verde" anche il secondo numero va in grassetto; "stanza 214" no.
+    const cifre = e.numero.match(/\d+/)?.[0].length ?? Infinity;
+    const descrizione = crea('span', { className: 'descrizione' }, ...e.descrizione.split(/(\d{3,})/)
+      .map((p) => (/^\d{3,}$/.test(p) && p.length >= cifre ? crea('b', { textContent: p }) : p)));
     if (e.numero === '') return crea('li', {}, descrizione);
     // Più numeri vanno a capo dopo il separatore, mai in mezzo a un numero.
     const pezzi = e.numero.split(/(?<=[/,;-])/).flatMap((n) => [n, crea('wbr')]);

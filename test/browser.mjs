@@ -128,7 +128,8 @@ const prove = {
       const { fontSize, fontWeight } = getComputedStyle(document.querySelector(s));
       return `${fontSize} ${fontWeight}`;
     }));
-    assert.deepEqual(new Set([...stili, stileRiquadro]).size, 1, `${stili} / ${stileRiquadro}`);
+    assert.equal(stileRiquadro, '18px 700');
+    assert.deepEqual(stili, ['18px 700', '18px 400', '18px 700']);
 
     const tagliati = await p.locator('#reparti button').evaluateAll((b) => b.filter((x) => x.scrollWidth > x.clientWidth).map((x) => x.textContent));
     assert.deepEqual(tagliati, []);
@@ -275,7 +276,7 @@ const prove = {
     const p = await apri();
     await p.setViewportSize({ width: 320, height: 600 });
     await p.goto(sito.url);
-    await salva(p, 'Reparto con un nome lunghissimo per prova\n- 1001 descrizione lunga che va a capo senza essere tagliata\n- +39000000100123 esterno finto\n- 1001/1002/1003/1004/1005/1006 giallo\n- senza numero\n123456789012345678901234567890');
+    await salva(p, 'Reparto con un nome lunghissimo per prova\n- 1001 descrizione lunga che va a capo senza essere tagliata\n- +39000000100123 esterno finto\n- 1001/1002/1003/1004/1005/1006 giallo\n- senza numero\n- 1007 rosso stanza 214 / 1008 blu\n123456789012345678901234567890');
     const fuori = await p.locator('#elenco h2, #elenco span').evaluateAll((n) => n
       .filter((x) => { const a = document.createRange(); a.selectNodeContents(x); return a.getBoundingClientRect().right > innerWidth; })
       .map((x) => x.textContent));
@@ -284,6 +285,8 @@ const prove = {
       .filter((x) => { const a = document.createRange(); a.selectNodeContents(x); return a.getClientRects().length > 1; })
       .map((x) => x.textContent));
     assert.deepEqual(spezzati, []);
+    assert.deepEqual(await p.locator('.descrizione b').allTextContents(), ['1008']);
+    assert.equal(await p.locator('.descrizione').last().textContent(), 'rosso stanza 214 / 1008 blu');
     assert.equal(await p.locator('.dubbia').count(), 1);
     await p.click('#esito .chiudi');
     await foto(p, '8-stretto');
