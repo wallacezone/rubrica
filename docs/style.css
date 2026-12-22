@@ -101,7 +101,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 6px 12px;
   border-bottom: 1px solid var(--linea);
 }
-.numero { font-size: 40px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.numero { font-size: 30px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
 .descrizione { flex: 1 1 9ch; font-size: 23px; overflow-wrap: anywhere; }
 
 #elenco li.dubbia { display: block; border-left: 6px solid var(--avviso-bordo); background: var(--avviso); }
