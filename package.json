@@ -1,0 +1,10 @@
+{
+  "name": "rubrica",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepara": "node strumenti/prepara.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  }
+}

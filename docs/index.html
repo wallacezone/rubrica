@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex">
+  <title>Rubrica</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone/icona-192.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <section id="vista-elenco" hidden>
+    <header>
+      <div class="barra">
+        <div class="ricerca">
+          <input id="cerca" type="search" placeholder="Cerca" aria-label="Cerca per reparto, descrizione o numero" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+          <button id="svuota" type="button" aria-label="Cancella la ricerca" hidden>×</button>
+        </div>
+        <button id="modifica" type="button">Modifica</button>
+      </div>
+      <nav id="filtri" aria-label="Reparti">
+        <button id="tutti" type="button">Tutti</button>
+        <div id="reparti"></div>
+      </nav>
+    </header>
+    <main id="scorrimento" tabindex="-1">
+      <div id="esito" role="status"></div>
+      <div id="elenco"></div>
+    </main>
+  </section>
+
+  <section id="vista-vuota" hidden>
+    <h1>Rubrica</h1>
+    <p>Non c’è ancora nessun numero su questo telefono.</p>
+    <button id="incolla" type="button" class="primario">Incolla la nota</button>
+    <button type="button" class="ripristina">Ripristina da una copia</button>
+  </section>
+
+  <section id="vista-modifica" hidden>
+    <header>
+      <div class="barra">
+        <button id="indietro" type="button">Indietro</button>
+        <h1>Modifica</h1>
+        <button id="salva" type="button" class="primario">Salva</button>
+      </div>
+    </header>
+    <p id="aiuto">Il nome del reparto da solo su una riga. Sotto, una riga per numero: <b>- 1001 giallo</b></p>
+    <textarea id="testo" aria-label="Testo della rubrica" aria-describedby="aiuto" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
+    <footer>
+      <button type="button" class="ripristina">Ripristina</button>
+      <span id="offline"></span>
+    </footer>
+  </section>
+
+  <section id="vista-errore" hidden>
+    <h1>Non riesco a leggere i numeri</h1>
+    <p>I dati potrebbero essere ancora sul telefono. Chiudi l’app e riaprila. Se succede ancora, ripristina l’ultima copia.</p>
+    <button id="riprova" type="button" class="primario">Riprova</button>
+    <button type="button" class="ripristina">Ripristina da una copia</button>
+  </section>
+
+  <input id="file" type="file" accept=".txt,text/plain" hidden>
+
+  <dialog id="domanda">
+    <p id="domanda-testo"></p>
+    <div class="scelte">
+      <button id="domanda-no" type="button"></button>
+      <button id="domanda-si" type="button" class="primario"></button>
+    </div>
+  </dialog>
+</body>
+</html>

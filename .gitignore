@@ -1,0 +1,3 @@
+node_modules/
+# Copie della rubrica: non devono mai finire nel repository.
+*.txt
