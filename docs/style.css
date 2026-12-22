@@ -101,11 +101,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 6px 12px;
   border-bottom: 1px solid var(--linea);
 }
-.numero { font-size: 30px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
-.descrizione { flex: 1 1 9ch; font-size: 23px; overflow-wrap: anywhere; }
+/* Numero, descrizione e righe da controllare hanno lo stesso carattere. */
+.numero, .descrizione, .dubbia .riga { font-size: 28px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+.numero { min-width: 0; font-variant-numeric: tabular-nums; }
+.descrizione { flex: 1 1 7ch; }
 
 #elenco li.dubbia { display: block; border-left: 6px solid var(--avviso-bordo); background: var(--avviso); }
-.dubbia .riga { font-size: 28px; font-weight: 700; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dubbia .riga { white-space: pre-wrap; }
 .dubbia .motivo { color: #6b3f00; }
 
 .nessuno { padding: 24px 12px; }

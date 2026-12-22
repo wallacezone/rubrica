@@ -123,7 +123,11 @@ const prove = {
     const testata = await p.locator('#vista-elenco header').boundingBox();
     assert.ok(testata.height < p.viewportSize().height * 0.25, `testata alta ${testata.height}`);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.ok(await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.numero')).fontSize)) >= 28);
+    const stili = await p.evaluate(() => ['.numero', '.descrizione', '.dubbia .riga'].map((s) => {
+      const { fontSize, fontWeight } = getComputedStyle(document.querySelector(s));
+      return `${fontSize} ${fontWeight}`;
+    }));
+    assert.deepEqual(stili, ['28px 700', '28px 700', '28px 700']);
 
     const tagliati = await p.locator('#reparti button').evaluateAll((b) => b.filter((x) => x.scrollWidth > x.clientWidth).map((x) => x.textContent));
     assert.deepEqual(tagliati, []);
