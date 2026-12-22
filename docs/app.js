@@ -65,9 +65,11 @@ function disegnaElemento(e) {
       crea('span', { className: 'numero', textContent: e.numero }),
       crea('span', { className: 'descrizione', textContent: e.descrizione }));
   }
-  return crea('li', { className: 'dubbia' },
-    crea('div', { className: 'riga', textContent: e.testo }),
-    crea('div', { className: 'motivo', textContent: `Da controllare: ${e.motivo}` }));
+  const bottone = crea('button', { type: 'button' },
+    crea('span', { className: 'riga', textContent: e.testo }),
+    crea('span', { className: 'motivo', textContent: `Da controllare: ${e.motivo}. Tocca per correggere` }));
+  bottone.onclick = () => apriModifica(e.riga);
+  return crea('li', { className: 'dubbia' }, bottone);
 }
 
 function disegnaElenco() {
@@ -187,7 +189,9 @@ async function apriModifica(riga = 0) {
     const precedenti = casella.value.split('\n').slice(0, riga - 1).join('\n');
     const inizio = precedenti.length + (riga > 1 ? 1 : 0);
     const fine = casella.value.indexOf('\n', inizio);
-    casella.setSelectionRange(inizio, fine < 0 ? casella.value.length : fine);
+    // Cursore a fine riga, senza selezionarla: scrivendo non si cancella il numero.
+    const cursore = fine < 0 ? casella.value.length : fine;
+    casella.setSelectionRange(cursore, cursore);
     casella.focus();
   } else {
     casella.setSelectionRange(0, 0);

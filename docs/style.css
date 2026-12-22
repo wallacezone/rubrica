@@ -106,7 +106,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 .numero { min-width: 0; font-variant-numeric: tabular-nums; }
 .descrizione { flex: 1 1 7ch; }
 
-#elenco li.dubbia { display: block; border-left: 6px solid var(--avviso-bordo); background: var(--avviso); }
+#elenco li.dubbia { display: block; padding: 0; border-left: 6px solid var(--avviso-bordo); background: var(--avviso); }
+.dubbia button {
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  font-weight: 400;
+}
+.dubbia button:active { background: rgb(168 98 0 / 18%); }
+.dubbia .riga, .dubbia .motivo { display: block; }
 .dubbia .riga { white-space: pre-wrap; }
 .dubbia .motivo { color: #6b3f00; }
 

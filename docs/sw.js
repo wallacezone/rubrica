@@ -1,9 +1,9 @@
 // Tiene sul telefono i file dell'app. Non legge e non tocca i numeri, che stanno in IndexedDB.
 // L'elenco qui sotto è scritto da strumenti/prepara.mjs: non modificarlo a mano.
 // <file>
-const VERSIONE = 'e9954fd0950d';
+const VERSIONE = 'f3078fd2a0e8';
 const FILE = {
-  "app.js": "sha256-Xa5d760Oe1OK60mDiUhqieaUN74HCKHshM7s2KCBmUU=",
+  "app.js": "sha256-moZ75niDfvphsiTXpUDUbKbMGfHQb6wswQfxtKUPV2s=",
   "icone/icona-192.png": "sha256-mUmgwb3ClQ5Usp/+dZRHEjHbsHfCFgX9purjpmGgfeg=",
   "icone/icona-512.png": "sha256-y6D1WcOH0mJtBF5O4HLAed7ednJ5CGLU5lRfdn7bzcU=",
   "icone/icona-maskable-512.png": "sha256-GO0okWopdRPKI0YA7jcp9n/672sZE0jdkeS7A8PSX/o=",
@@ -11,7 +11,7 @@ const FILE = {
   "manifest.webmanifest": "sha256-z5XwOixHMYETDw6UVB1Kw4jJDqNHZDgfhGXr+XkUL6A=",
   "memoria.js": "sha256-iMM/WnUFhYnHHyRHBXE5ZXq02Q5ZOohKdxMm7c0xt4A=",
   "rubrica.js": "sha256-XaTd+o3Za/5HIDseQsN/e07ZaRjSnZFDqbpd6dgBT84=",
-  "style.css": "sha256-jN8M0F3N77ucTKslfF+ojQW3CK9/MSvcYe3csntlSgE="
+  "style.css": "sha256-+E0OzEpITua/EvoQCEKY/MOpiAcScq0W3oZ81/+Ow5c="
 };
 // </file>
 

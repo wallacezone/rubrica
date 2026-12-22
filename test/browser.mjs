@@ -276,7 +276,7 @@ const prove = {
     await p.setViewportSize({ width: 320, height: 600 });
     await p.goto(sito.url);
     await salva(p, 'Reparto con un nome lunghissimo per prova\n- 1001 descrizione lunga che va a capo senza essere tagliata\n- +39000000100123 esterno finto\n123456789012345678901234567890');
-    const fuori = await p.locator('#elenco h2, #elenco span, #elenco div').evaluateAll((n) => n
+    const fuori = await p.locator('#elenco h2, #elenco span').evaluateAll((n) => n
       .filter((x) => { const a = document.createRange(); a.selectNodeContents(x); return a.getBoundingClientRect().right > innerWidth; })
       .map((x) => x.textContent));
     assert.deepEqual(fuori, []);
@@ -287,11 +287,27 @@ const prove = {
     await p.goto(sito.url);
     await salva(p, NOTA);
     await p.locator('#esito li button', { hasText: '1902' }).click();
-    const selezione = () => p.evaluate(() => { const t = document.getElementById('testo'); return { testo: t.value.slice(t.selectionStart, t.selectionEnd), alto: t.scrollTop }; });
+    const selezione = () => p.evaluate(() => { const t = document.getElementById('testo'); return { testo: t.value.slice(0, t.selectionStart).split('\n').at(-1), selezionati: t.selectionEnd - t.selectionStart, alto: t.scrollTop }; });
     await p.locator('#vista-modifica').waitFor();
     assert.equal((await selezione()).testo, '1902 senza trattino');
     assert.ok((await selezione()).alto > 500, 'la riga da correggere deve essere visibile');
     await foto(p, '6-modifica');
+
+    // Anche la riga gialla nell'elenco, dopo una ricerca, porta al punto giusto.
+    await p.goBack();
+    await p.fill('#cerca', '1904');
+    await p.locator('.dubbia button').click();
+    await p.locator('#vista-modifica').waitFor();
+    assert.equal((await selezione()).testo, '- 1904');
+    assert.equal((await selezione()).selezionati, 0);
+    await p.keyboard.type(' corretto');
+    const [corretta] = await Promise.all([p.waitForEvent('download'), p.click('#salva')]);
+    assert.equal(readFileSync(await corretta.path(), 'utf8'), `${NOTA} corretto`);
+    await p.locator('#vista-elenco').waitFor();
+    assert.equal(await p.locator('.dubbia').count(), 1);
+    await salva(p, NOTA);
+    await p.click('#modifica');
+    await p.locator('#vista-modifica').waitFor();
 
     await p.goBack();
     assert.ok(await p.locator('#vista-elenco').isVisible());
