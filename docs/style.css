@@ -1,10 +1,12 @@
 :root {
   color-scheme: only light;
-  --testo: #14181f;
-  --tenue: #525b69;
-  --linea: #d5dae1;
-  --fondo: #eef1f5;
-  --primo: #0b4f8a;
+  --testo: #10231f;
+  --tenue: #47645f;
+  --linea: #d3e3e0;
+  --fondo: #e6f2f0;
+  --primo: #0b6159;
+  --bordo: #b9d6d1;
+  --raggio: 4px;
   --avviso: #fff3d1;
   --avviso-bordo: #a86200;
   font: 18px/1.35 system-ui, sans-serif;
@@ -22,13 +24,14 @@ button, input, textarea { font: inherit; color: inherit; }
 button {
   min-height: 48px;
   padding: 0 14px;
-  border: 1px solid var(--linea);
-  border-radius: 10px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
   background: #fff;
+  color: var(--primo);
   font-weight: 600;
   touch-action: manipulation;
 }
-button:active { background: var(--fondo); }
+button:active { background: var(--bordo); }
 button.primario { background: var(--primo); border-color: var(--primo); color: #fff; }
 :focus-visible { outline: 3px solid var(--primo); outline-offset: 1px; }
 
@@ -46,12 +49,14 @@ header { border-bottom: 1px solid var(--linea); }
   width: 100%;
   height: 48px;
   padding: 0 52px 0 14px;
-  border: 2px solid var(--tenue);
-  border-radius: 10px;
-  background: #fff;
+  border: 0;
+  border-radius: var(--raggio);
+  background: var(--fondo);
   font-size: 20px;
   appearance: none;
 }
+#cerca::placeholder { color: var(--tenue); opacity: 1; }
+#modifica { border-color: var(--fondo); background: var(--fondo); }
 #cerca::-webkit-search-cancel-button { display: none; }
 #svuota {
   position: absolute;
@@ -90,6 +95,7 @@ h2 {
   top: 0;
   padding: 6px 12px;
   background: var(--fondo);
+  color: var(--primo);
   font-size: 18px;
 }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -103,6 +109,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 /* Stesso carattere delle righe nel riquadro "da controllare" dopo il salvataggio. */
 .numero, .descrizione, .dubbia .riga { font-size: 18px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
+.numero, .descrizione b { color: var(--primo); }
 .numero { min-width: 0; font-variant-numeric: tabular-nums; }
 .descrizione { flex: 1 1 7ch; font-weight: 400; }
 
@@ -114,6 +121,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-radius: 0;
   background: none;
   text-align: left;
+  color: var(--testo);
   font-weight: 400;
 }
 .dubbia button:active { background: rgb(168 98 0 / 18%); }
@@ -131,12 +139,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin-top: 6px;
   padding: 8px 12px;
   text-align: left;
+  color: var(--testo);
   font-weight: 400;
   overflow-wrap: anywhere;
 }
 #esito li strong { white-space: pre-wrap; }
-
-footer button { color: var(--testo); }
 
 #vista-vuota, #vista-errore {
   display: flex;
@@ -163,7 +170,7 @@ h1 { font-size: 24px; }
 }
 footer { display: flex; align-items: center; gap: 12px; padding: 8px 12px; color: var(--tenue); font-size: 15px; }
 
-dialog { width: min(92vw, 440px); padding: 20px; border: 0; border-radius: 14px; color: inherit; }
+dialog { width: min(92vw, 440px); padding: 20px; border: 0; border-radius: 8px; color: inherit; }
 dialog::backdrop { background: rgb(0 0 0 / 45%); }
 #domanda-testo { white-space: pre-line; overflow-wrap: anywhere; font-size: 20px; }
 .scelte { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
